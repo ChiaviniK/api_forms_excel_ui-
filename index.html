@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Bike Store - Edição Copa</title>
+    <style>
+        :root {
+            --brazil-green: #009739;
+            --brazil-yellow: #FEDD00;
+            --brazil-blue: #012169;
+            --bg-light: #f4f7f6;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 10px solid var(--brazil-green);
+        }
+
+        .header-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--brazil-blue);
+            /* Placeholder para imagem de bicicleta + estádio */
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1532298229144-0ee0c9e9ad58?auto=format&fit=crop&w=800&q=80');
+        }
+
+        .content { padding: 30px; }
+
+        h1 { color: var(--brazil-blue); margin-top: 0; }
+
+        .form-group { margin-bottom: 25px; }
+
+        label { display: block; font-weight: bold; margin-bottom: 8px; }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input:focus { border-color: var(--brazil-yellow); outline: none; }
+
+        /* Estilização das opções de indicação com imagens/cards */
+        .grid-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-card {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-card:hover { border-color: var(--brazil-green); background: #f0fff4; }
+
+        .option-card input { display: none; }
+
+        .option-card.selected {
+            border-color: var(--brazil-green);
+            background: var(--brazil-yellow);
+            font-weight: bold;
+        }
+
+        .option-card img {
+            width: 50px;
+            height: 50px;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        button {
+            background-color: var(--brazil-green);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        button:hover { background-color: var(--brazil-blue); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-img"></div>
+    <div class="content">
+        <h1>Sua Opinião Vale Ouro! ⚽🚲</h1>
+        <p>Ajude nossa loja de bicicletas a chegar na final.</p>
+        
+        <form id="bikeForm">
+            <div class="form-group">
+                <label>Nome Completo</label>
+                <input type="text" name="entry.50218121" placeholder="Ex: Pelé das Bikes" required>
+            </div>
+
+            <div class="form-group">
+                <label>Você indicaria o app para outra pessoa?</label>
+                <div class="grid-options">
+                    <label class="option-card">
+                        <input type="radio" name="entry.1881185652" value="Sim" required>
+                        <img src="https://cdn-icons-png.flaticon.com/512/5511/5511414.png" alt="Sim">
+                        Sim! (Golaço)
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="entry.1881185652" value="Não indicaria">
+                        <img src="https://cdn-icons-png.flaticon.com/512/5607/5607725.png" alt="Não">
+                        Não (Cartão Vermelho)
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="entry.1881185652" value="Indicaria, mas com resalvas">
+                        <img src="https://cdn-icons-png.flaticon.com/512/5607/5607730.png" alt="Ressalvas">
+                        Com Ressalvas
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="entry.1881185652" value="Indicaria depois de implementar mudanças">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3064/3064826.png" alt="Ajustes">
+                        Precisa de Ajustes
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit">Enviar Resposta</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Lógica para marcar visualmente o card selecionado
+    const cards = document.querySelectorAll('.option-card');
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            cards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        });
+    });
+
+    // Envio para o Google Forms
+    document.getElementById('bikeForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        
+        // Substitua pelo ID real do seu formulário
+        const formAction = "https://docs.google.com/forms/d/e/1FAIpQLSe9DoIrd66BsLsiDn9Z6cDw-smpXzFaXZZ-sLftKktuRwUKvQ/formResponse";
+        
+        fetch(formAction, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: formData
+        }).then(() => {
+            alert('Valeu pelo feedback! Rumo ao Hexa! 🏆');
+            window.location.reload();
+        }).catch(err => {
+            alert('Erro ao enviar. Tente novamente.');
+        });
+    });
+</script>
+
+</body>
+</html>
